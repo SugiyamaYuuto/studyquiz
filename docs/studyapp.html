@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>studyquiz</title>
+</head>
+<body>
+    <h1>クイズアプリ</h1>
+    <div id="start">
+        <button onclick="start()">スタート</button>
+    </div>
+    <div id="quiz"hidden>
+        <h2>第１問</h2>
+        <p>HTMLとは何の略でしょうか？</p>
+
+        <input type="radio" name="answer" value="1">
+        Hyper Text Markup Language<br>
+        <input type="radio" name="answer" value="2">
+        High Text Machine Language<br>
+        <input type="radio" name="answer" value="3">
+        Home Tool Markup Language<br>
+
+        <button onclick="checkAnswer()">答え合わせ</button>
+        <p id="result"></p>
+
+    </div>
+
+    <script>
+        function start(){ //startという関数を作成
+            document.getElementById("start").hidden = true;
+            document.getElementById("quiz").hidden = false;
+        }
+
+        function checkAnswer(){
+            let answer = document.querySelector('input[name="answer"a]:checked');
+
+            if(answer == null){
+                document.getElementById("result").textContent = "選択肢を選んでください";
+            }
+            else if(answer.value == "1"){
+                document.getElementById("result").textContent = "正解!";
+            }
+            else{
+                document.getElementById("result").textContent = "不正解";
+            }
+        }
+    </script>
+
+</body>
+</html>
